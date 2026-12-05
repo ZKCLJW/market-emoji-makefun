@@ -6,11 +6,12 @@ writes a single emoji to `/output/entry.txt` — nothing else.
 
 ## The emoji
 
-> 🩸
+> 📉
 
-Why this emoji: the market today is a bloodbath. Bitcoin fell 17.6%
-in 24 hours (high $51,460 to low $40,843) and ETH fell 17.2% — one
-drop of blood says what a paragraph of red candles cannot.
+Why this emoji: the market today is still falling, but bouncing off
+the flush lows. Bitcoin is down about 15% in 24 hours and ETH about
+16% — the chart points down, and one arrow says what a paragraph of
+red candles cannot.
 
 The program also guards the brief itself: it checks the entry is
 exactly one emoji, no words, before it writes anything.

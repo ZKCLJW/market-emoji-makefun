@@ -4,12 +4,13 @@
 // $MAKEFUN_OUTPUT_DIR names). Node standard library only, no network,
 // same bytes on every run.
 //
-// The market today: a bloodbath. Bitcoin down 17.6% in 24 hours, ETH
-// down 17.2%, both flushed to their lows. One drop of blood says it.
+// The market today: still falling, but bouncing off the flush lows.
+// Bitcoin −15% in 24 hours, ETH −16% — the chart points down.
+// One arrow says it.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const EMOJI = "🩸";
+const EMOJI = "📉";
 
 type Problem = string;
 
