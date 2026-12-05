@@ -8,13 +8,14 @@ writes a single emoji to `/output/entry.txt` — nothing else.
 
 > 📉
 
-Why this emoji: the market today is still falling, but bouncing off
-the flush lows. Bitcoin is down about 15% in 24 hours and ETH about
-16% — the chart points down, and one arrow says what a paragraph of
-red candles cannot.
+One arrow tells the whole day: the market is still falling, but it
+is bouncing off the flush lows instead of making new ones. Bitcoin
+is down about 15% in 24 hours and ETH about 16% — the chart points
+down, and a paragraph of red candles could not say it any better
+than this one character.
 
-The program also guards the brief itself: it checks the entry is
-exactly one emoji, no words, before it writes anything.
+The program checks its own output first: the entry has to be exactly
+one emoji, with no words attached, before anything is written.
 
 ## Run it
 

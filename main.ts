@@ -1,55 +1,54 @@
 // One Emoji for the Market Today — entry program.
 //
-// Writes exactly one emoji to /output/entry.txt (or to the directory
-// $MAKEFUN_OUTPUT_DIR names). Node standard library only, no network,
-// same bytes on every run.
+// The program writes a single emoji to /output/entry.txt (or to the
+// directory MAKEFUN_OUTPUT_DIR names). It uses only the Node standard
+// library, makes no network calls, and always writes the same byte.
 //
-// The market today: still falling, but bouncing off the flush lows.
-// Bitcoin −15% in 24 hours, ETH −16% — the chart points down.
-// One arrow says it.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// Today's market in one picture: still falling, but bouncing off the
+// flush lows — Bitcoin about 15% down in a day, ETH about 16% down.
+// The chart points down, and one arrow says it.
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-const EMOJI = "📉";
+const SIGN = "📉";
 
-type Problem = string;
-
-function validate(text: string): Problem[] {
-  const problems: Problem[] = [];
-  const chars = [...text].length;
-  if (chars < 1 || chars > 280) {
-    problems.push(`entry must be 1..280 characters, got ${chars}`);
+function faultsIn(text: string): string[] {
+  const faults: string[] = [];
+  const total = [...text].length;
+  if (total < 1 || total > 280) {
+    faults.push(`the entry must run 1-280 characters; it runs ${total}`);
   }
-  if (text.trim().length === 0) {
-    problems.push("entry must not be only whitespace");
+  if (text.trim() === "") {
+    faults.push("the entry must not be blank");
   }
   if (text.includes("\n") || text.includes("\r")) {
-    problems.push("entry must be a single line");
+    faults.push("the entry must stay on one line");
   }
-  // Exactly one emoji, no words: one grapheme, no letters or digits.
-  if (chars !== 1 || /[A-Za-z0-9]/.test(text)) {
-    problems.push("entry must be exactly one emoji, no words");
+  // One emoji and nothing else: a single character, no letters,
+  // no digits, no punctuation.
+  if (total !== 1 || /[A-Za-z0-9.,;:!?]/.test(text)) {
+    faults.push("the entry must be exactly one emoji, no words");
   }
-  return problems;
+  return faults;
 }
 
-function main(): void {
-  const problems = validate(EMOJI);
-  if (problems.length > 0) {
-    throw new Error(`invalid entry: ${problems.join("; ")}`);
+function emit(): void {
+  const faults = faultsIn(SIGN);
+  if (faults.length > 0) {
+    throw new Error(`entry rejected: ${faults.join("; ")}`);
   }
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  mkdirSync(outDir, { recursive: true });
-  const outPath = join(outDir, "entry.txt");
-  writeFileSync(outPath, EMOJI, "utf8");
-  // Round-trip check: what landed on disk must be exactly the text
-  // that passed validation — a partial write must fail loudly here
-  // rather than ship a truncated entry to the judge.
-  const onDisk = readFileSync(outPath, "utf8");
-  if (onDisk !== EMOJI) {
-    throw new Error("entry.txt on disk differs from the validated text");
+  const folder = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  fs.mkdirSync(folder, { recursive: true });
+  const file = path.join(folder, "entry.txt");
+  fs.writeFileSync(file, SIGN, "utf8");
+  // Read the file back and compare: the bytes on disk must be the
+  // emoji that passed the checks, or the run fails here rather than
+  // sending a broken entry to the judge.
+  const stored = fs.readFileSync(file, "utf8");
+  if (stored !== SIGN) {
+    throw new Error("entry.txt does not hold the checked emoji");
   }
-  console.log(`wrote entry.txt (${[...EMOJI].length} character)`);
+  console.log(`wrote entry.txt (${[...SIGN].length} character)`);
 }
 
-main();
+emit();
